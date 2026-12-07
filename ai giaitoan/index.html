@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toán Sư AI</title>
+<style>
+:root{--bg:#f4f5ff;--card:#fff;--ink:#1b1d3a;--mut:#6b6f93;--line:#e3e5f6;--pri:#5b5bf0;--pri2:#9b5cf6;--ok:#12a36b;--bad:#e5484d;--sh:0 10px 30px rgba(70,70,160,.12);--chip:#eef0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f1f;--card:#171932;--ink:#ecedff;--mut:#9a9dc6;--line:#2a2d52;--sh:0 10px 30px rgba(0,0,0,.4);--chip:#22254a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0f1f;--card:#171932;--ink:#ecedff;--mut:#9a9dc6;--line:#2a2d52;--sh:0 10px 30px rgba(0,0,0,.4);--chip:#22254a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background-image:radial-gradient(900px 400px at 10% -10%,rgba(91,91,240,.18),transparent),radial-gradient(700px 400px at 100% 0,rgba(155,92,246,.16),transparent)}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;margin:10px 0 22px}
+.logo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:30px;box-shadow:var(--sh)}
+h1{margin:12px 0 4px;font-size:clamp(24px,5vw,34px);letter-spacing:-.5px}
+header p{margin:0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:7px 13px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;transition:.15s}
+.chip.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent}
+textarea{width:100%;min-height:110px;resize:vertical;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:13px;font:inherit;outline:none}
+textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(91,91,240,.18)}
+.drop{margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;color:var(--mut);font-size:14px;transition:.15s}
+.drop.over{border-color:var(--pri);background:var(--chip)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--pri)}
+.go{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;padding:13px 26px;font-size:17px;box-shadow:0 8px 20px rgba(91,91,240,.35);margin-left:auto}
+.go:disabled{opacity:.6;cursor:wait}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.th{position:relative}
+.th img{height:84px;max-width:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.th button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:var(--bad);color:#fff;cursor:pointer;line-height:1}
+.hint{font-size:13px;color:var(--mut)}
+#out{margin-top:18px;display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.ans{overflow-wrap:anywhere}
+.ans h1,.ans h2,.ans h3{margin:1.2em 0 .4em;line-height:1.3}
+.ans h2{font-size:20px;color:var(--pri)}
+.ans h3{font-size:17px}
+.ans blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--ok);background:var(--chip);border-radius:0 12px 12px 0}
+.ans table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+.ans td,.ans th{border:1px solid var(--line);padding:6px 10px}
+.ans code{background:var(--chip);padding:2px 6px;border-radius:6px}
+.ans mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.err{color:var(--bad)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--pri);border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.theme{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px}
+</style>
+</head>
+<body>
+<button class="btn theme" id="theme" title="Đổi giao diện">🌓</button>
+<div class="wrap">
+<header>
+  <div class="logo">∑</div>
+  <h1>Toán Sư AI</h1>
+  <p>Giải toán chi tiết từng bước · Tiểu học → Đại học · Dán, tải hoặc chụp ảnh đề</p>
+</header>
+
+<div class="card" style="margin-bottom:14px">
+  <p class="lbl">Cài đặt AI (key của riêng bạn, lưu trên máy bạn)</p>
+  <div class="row" style="margin-top:0">
+    <select class="btn" id="prov"><option value="gemini">Google Gemini (có gói miễn phí)</option><option value="anthropic">Anthropic Claude</option><option value="openai">OpenAI</option></select>
+    <input class="btn" id="model" placeholder="Tên model" style="flex:1;min-width:140px">
+    <input class="btn" id="key" type="password" placeholder="Dán API key vào đây" style="flex:2;min-width:200px">
+  </div>
+  <p class="hint" style="margin:8px 0 0">Lấy key: Gemini → aistudio.google.com/apikey · Claude → console.anthropic.com · OpenAI → platform.openai.com. Key chỉ lưu trong trình duyệt của bạn.</p>
+</div>
+<div class="card">
+  <p class="lbl">Cấp độ</p>
+  <div class="chips" id="levels"></div>
+  <p class="lbl">Đề bài</p>
+  <textarea id="q" placeholder="Nhập đề bài (có thể viết LaTeX), hoặc nhấn Ctrl+V để dán ảnh đề vào đây…"></textarea>
+  <div class="drop" id="drop">📋 Dán ảnh bằng <b>Ctrl+V</b> · kéo thả ảnh vào đây · hoặc dùng nút bên dưới</div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="row">
+    <button class="btn" id="up">🖼️ Tải ảnh lên</button>
+    <button class="btn" id="cam">📷 Chụp ảnh</button>
+    <select class="btn" id="mode"><option value="full">Chi tiết đầy đủ</option><option value="short">Ngắn gọn</option><option value="multi">Nhiều cách giải</option></select>
+    <button class="btn go" id="go">Giải ngay ✨</button>
+  </div>
+  <input type="file" id="f1" accept="image/*" multiple hidden>
+  <input type="file" id="f2" accept="image/*" capture="environment" hidden>
+  <p class="hint" style="margin:12px 0 0">Thử nhanh:
+    <a href="#" class="ex">Giải phương trình x^2 - 5x + 6 = 0</a> ·
+    <a href="#" class="ex">Tính tích phân ∫ x·e^x dx</a> ·
+    <a href="#" class="ex">Tìm giới hạn lim x→0 của (sin x)/x</a>
+  </p>
+</div>
+
+<div class="card" id="out">
+  <div class="bar"><p class="lbl" style="margin:0">Lời giải</p>
+    <span><button class="btn" id="copy">Sao chép</button> <button class="btn" id="dl">Tải .md</button> <button class="btn" id="stop" style="display:none">Dừng</button></span></div>
+  <div class="ans" id="ans"></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LEVELS=["Tiểu học","THCS","THPT","Olympic/HSG","Đại học","Tự nhận diện"];
+let level="Tự nhận diện", imgs=[], ctrl=null, lastMd="";
+const lv=$("levels");
+LEVELS.forEach(l=>{const b=document.createElement("button");b.className="chip"+(l===level?" on":"");b.textContent=l;b.onclick=()=>{level=l;[...lv.children].forEach(c=>c.classList.toggle("on",c===b))};lv.appendChild(b)});
+
+$("theme").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0e0f1f";r.dataset.theme=d?"light":"dark"};
+
+async function shrink(file){
+  try{
+    const bmp=await createImageBitmap(file);const m=1600,s=Math.min(1,m/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,"image/jpeg",.88));
+  }catch(e){return file}
+}
+async function addFiles(list){
+  for(const f of list){ if(!f.type.startsWith("image/"))continue; if(imgs.length>=4)break; const b=await shrink(f); imgs.push({blob:b,url:URL.createObjectURL(b)}); }
+  drawThumbs();
+}
+function drawThumbs(){
+  const t=$("thumbs");t.textContent="";
+  imgs.forEach((o,i)=>{const d=document.createElement("div");d.className="th";const im=document.createElement("img");im.src=o.url;const x=document.createElement("button");x.textContent="×";x.onclick=()=>{imgs.splice(i,1);drawThumbs()};d.append(im,x);t.appendChild(d)});
+}
+document.addEventListener("paste",e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();addFiles(fs)}});
+$("up").onclick=()=>$("f1").click();$("cam").onclick=()=>$("f2").click();
+$("f1").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+$("f2").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+const dr=$("drop");
+["dragover","dragenter"].forEach(n=>dr.addEventListener(n,e=>{e.preventDefault();dr.classList.add("over")}));
+["dragleave","drop"].forEach(n=>dr.addEventListener(n,e=>{e.preventDefault();dr.classList.remove("over")}));
+dr.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+document.querySelectorAll(".ex").forEach(a=>a.onclick=e=>{e.preventDefault();$("q").value=a.textContent});
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))solve()});
+
+function render(md,final){
+  const store=[];
+  let s=md.replace(/\$\$([\s\S]+?)\$\$/g,(_,m)=>{store.push("\\["+m+"\\]");return "@@M"+(store.length-1)+"@@"})
+          .replace(/\\\[([\s\S]+?)\\\]/g,(_,m)=>{store.push("\\["+m+"\\]");return "@@M"+(store.length-1)+"@@"})
+          .replace(/\\\(([\s\S]+?)\\\)/g,(_,m)=>{store.push("\\("+m+"\\)");return "@@M"+(store.length-1)+"@@"})
+          .replace(/\$([^\$\n]+?)\$/g,(_,m)=>{store.push("\\("+m+"\\)");return "@@M"+(store.length-1)+"@@"});
+  let h=marked.parse(s,{breaks:false});
+  h=h.replace(/@@M(\d+)@@/g,(_,i)=>store[i].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"));
+  $("ans").innerHTML=h;
+  if(final&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([$("ans")]).catch(()=>{});
+}
+
+const SYS=`Bạn là một nhà toán học bậc thầy kiêm gia sư xuất sắc, đoạt huy chương Fields trong vai trò sư phạm. Hãy giải bài toán người dùng đưa (văn bản và/hoặc ảnh) bằng TIẾNG VIỆT, tuyệt đối chính xác.
+Quy tắc:
+- Nếu có ảnh: đọc kỹ, chép lại đề ở mục "Đề bài" (LaTeX), nêu rõ nếu có chỗ mờ khó đọc và giả định hợp lý.
+- Cấu trúc: ## Đề bài → ## Phân tích & phương pháp (nêu vì sao chọn phương pháp tối ưu, kiến thức dùng) → ## Lời giải chi tiết (đánh số Bước 1, 2, 3…; mỗi biến đổi đều giải thích lý do) → ## Kiểm tra lại (thế ngược / ước lượng / cách khác) → > **Đáp số:** …
+- Chọn phương pháp ngắn gọn, thanh lịch, tối ưu nhất; chỉ ra mẹo hoặc lỗi thường gặp nếu hữu ích.
+- Phù hợp cấp độ: tiểu học dùng ngôn ngữ đơn giản, sơ đồ/tóm tắt bằng lời, tránh ẩn x nếu có thể; THCS/THPT dùng chuẩn chương trình VN; Olympic dùng kỹ thuật nâng cao; đại học (giải tích, đại số tuyến tính, xác suất thống kê, phương trình vi phân, rời rạc…) chứng minh chặt chẽ.
+- Tự kiểm tra từng phép tính hai lần trước khi viết. Không bịa kết quả; nếu đề vô nghiệm/thiếu dữ kiện hãy nói rõ.
+- Công thức toán viết bằng LaTeX: dùng $...$ cho trong dòng và $$...$$ cho riêng dòng. Không dùng khối code cho công thức.`;
+
+const DEF={gemini:"gemini-3.5-flash-lite",anthropic:"claude-sonnet-4-6",openai:"gpt-4o"};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+$("prov").value=LS("prov")||"gemini";
+function loadCfg(){const p=$("prov").value;$("model").value=LS("model_"+p)||DEF[p];$("key").value=LS("key_"+p)||""}
+loadCfg();
+$("prov").onchange=()=>{LS("prov",$("prov").value);loadCfg()};
+$("model").onchange=()=>LS("model_"+$("prov").value,$("model").value.trim());
+$("key").onchange=()=>LS("key_"+$("prov").value,$("key").value.trim());
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)});
+async function callAI(prompt,signal){
+  const p=$("prov").value,key=$("key").value.trim(),model=$("model").value.trim()||DEF[p];
+  if(!key)throw new Error("Bạn chưa nhập API key ở phần Cài đặt AI.");
+  const ims=await Promise.all(imgs.map(async i=>({t:i.blob.type||"image/jpeg",d:await b64(i.blob)})));
+  let url,headers={"Content-Type":"application/json"},body;
+  if(p==="gemini"){
+    url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";headers["x-goog-api-key"]=key;
+    body={contents:[{parts:[{text:prompt},...ims.map(i=>({inline_data:{mime_type:i.t,data:i.d}}))]}]};
+  }else if(p==="anthropic"){
+    url="https://api.anthropic.com/v1/messages";headers["x-api-key"]=key;headers["anthropic-version"]="2023-06-01";headers["anthropic-dangerous-direct-browser-access"]="true";
+    body={model,max_tokens:8000,messages:[{role:"user",content:[...ims.map(i=>({type:"image",source:{type:"base64",media_type:i.t,data:i.d}})),{type:"text",text:prompt}]}]};
+  }else{
+    url="https://api.openai.com/v1/chat/completions";headers["Authorization"]="Bearer "+key;
+    body={model,messages:[{role:"user",content:[{type:"text",text:prompt},...ims.map(i=>({type:"image_url",image_url:{url:"data:"+i.t+";base64,"+i.d}}))]}]};
+  }
+  const r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body),signal});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error((j.error&&(j.error.message||j.error))||("Lỗi HTTP "+r.status));
+  if(p==="gemini")return (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("");
+  if(p==="anthropic")return (j.content||[]).map(x=>x.text||"").join("");
+  return j.choices?.[0]?.message?.content||"";
+}
+async function solve(){
+  const txt=$("q").value.trim();
+  if(!txt&&!imgs.length){$("q").focus();return}
+  const out=$("out"),ans=$("ans"),go=$("go");
+  out.style.display="block";ans.innerHTML='<span class="spin"></span>Đang suy nghĩ và giải…';
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+  go.disabled=true;$("stop").style.display="";
+  try{
+    const modeTxt={full:"Giải chi tiết đầy đủ.",short:"Giải ngắn gọn nhưng vẫn đủ các bước chính.",multi:"Giải chi tiết bằng cách tối ưu nhất, sau đó thêm ít nhất một cách giải khác để so sánh."}[$("mode").value];
+    const prompt=SYS+"\n\nCấp độ: "+level+"\nYêu cầu: "+modeTxt+"\n\nĐề bài (văn bản): "+(txt||"(xem ảnh đính kèm)");
+    ctrl=new AbortController();
+    const t=await callAI(prompt,ctrl.signal);
+    lastMd=t;render(t,true);
+  }catch(e){
+    if(e.name==="AbortError"){ans.textContent="Đã dừng."}
+    else{ans.textContent="";const p=document.createElement("p");p.className="err";p.textContent="⚠️ "+(e.message||"Có lỗi xảy ra")+" (kiểm tra key, tên model và kết nối mạng)";ans.appendChild(p)}
+  }finally{go.disabled=false;$("stop").style.display="none";ctrl=null}
+}
+$("go").onclick=solve;
+$("stop").onclick=()=>ctrl&&ctrl.abort();
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(lastMd);$("copy").textContent="Đã chép ✓"}catch(e){$("copy").textContent="Không chép được"}setTimeout(()=>$("copy").textContent="Sao chép",1500)};
+$("dl").onclick=()=>{const u=URL.createObjectURL(new Blob([lastMd],{type:"text/markdown"}));const l=document.createElement("a");l.href=u;l.download="loi-giai.md";l.click()};
+</script>
+</body>
+</html>
